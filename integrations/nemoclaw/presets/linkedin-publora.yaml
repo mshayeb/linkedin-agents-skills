@@ -1,0 +1,32 @@
+# Write layer of the linkedin-skills bundle: lets the sandbox publish approved
+# posts, comments, reactions and reshares through the Publora API.
+#
+# Apply this only if this sandbox is meant to publish. Without it the skills
+# stay in draft-only mode and hand back a copy-paste block.
+#
+# Host, path prefix and methods mirror lib/publora_client.py, and
+# tests/test_claw_package.py fails if they drift apart.
+#   GET     read a post record, list the connected LinkedIn account, limits
+#   POST    create a post, comment, reaction or reshare
+#   DELETE  call back a comment or a scheduled post (remove this rule to forbid it)
+
+preset:
+  name: linkedin-publora
+  description: "LinkedIn skills write layer: Publora API (publish approved drafts)"
+
+network_policies:
+  linkedin-publora:
+    name: linkedin-publora
+    endpoints:
+      - host: api.publora.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: "/api/v1/**" }
+          - allow: { method: POST, path: "/api/v1/**" }
+          - allow: { method: DELETE, path: "/api/v1/**" }
+    binaries:
+      - { path: /usr/bin/python3* }
+      - { path: /usr/local/bin/python3* }
+      - { path: /sandbox/.venv/bin/python* }

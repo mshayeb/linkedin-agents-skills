@@ -1,0 +1,33 @@
+# Image layer of the linkedin-skills bundle: lets the sandbox render carousel
+# slides, quote-cards and illustrations through the Pixfaro API.
+#
+# Apply this only if this sandbox is meant to generate images. Each render is
+# billed. Without it the skills hand back the slide script or image prompt.
+#
+# Host, path prefix and methods mirror lib/pixfaro_client.py, and
+# tests/test_claw_package.py fails if they drift apart.
+#   GET   models, templates, key check, logos
+#   POST  generate, edit, render a template, upload a logo
+#
+# The rendered image is a hosted URL handed to Publora, which fetches it
+# server-side. The sandbox does not need to download it.
+
+preset:
+  name: linkedin-pixfaro
+  description: "LinkedIn skills image layer: Pixfaro API (render slides and cards)"
+
+network_policies:
+  linkedin-pixfaro:
+    name: linkedin-pixfaro
+    endpoints:
+      - host: api.pixfaro.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: "/v1/**" }
+          - allow: { method: POST, path: "/v1/**" }
+    binaries:
+      - { path: /usr/bin/python3* }
+      - { path: /usr/local/bin/python3* }
+      - { path: /sandbox/.venv/bin/python* }

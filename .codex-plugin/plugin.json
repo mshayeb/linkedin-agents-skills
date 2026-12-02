@@ -1,0 +1,43 @@
+{
+  "name": "linkedin-skills",
+  "description": "17 Claude Code and Codex skills for LinkedIn marketing: post writing, comment drafting, reply handler (single + whole-thread sweep), hook extractor, humanizer (rewrite + audit + emoji + detector + rules sub-tools), profile optimizer, content planner, content repurposer, employee advocacy, thread monitor (author replies), engager analytics (likers + commenters ICP segmentation), interviewer (Story Bank of receipts, turning points and positions), claim checker (figures, dates and quotes traced to your notes), carousel builder, poll builder, first-hour launch run sheet, post retro (your own analytics against your own median). Installs in NemoClaw and ZeroClaw as one sandboxed skill.",
+  "version": "1.1.32",
+  "author": {
+    "name": "Mohammed Alshayeb"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/mshayeb/linkedin-agents-skills",
+  "repository": "https://github.com/mshayeb/linkedin-agents-skills",
+  "keywords": [
+    "linkedin",
+    "marketing",
+    "social-media",
+    "content",
+    "claude-skills",
+    "codex-skills",
+    "viral",
+    "nemoclaw",
+    "zeroclaw"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "LinkedIn Skills",
+    "composerIcon": "./assets/icon.svg",
+    "shortDescription": "LinkedIn marketing skills for Claude Code and Codex.",
+    "longDescription": "A bundle of 17 LinkedIn marketing skills for Claude Code and Codex: post writing, comment drafting, reply handling, hook extraction, humanizing, profile optimization, content planning, employee advocacy, thread monitoring, engager analytics, claim checking, carousel and poll building, post launch run sheets, and post retros on your own analytics.",
+    "developerName": "Mohammed Alshayeb",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/mshayeb/linkedin-agents-skills",
+    "defaultPrompt": [
+      "Draft a LinkedIn post from my notes.",
+      "Improve this LinkedIn comment.",
+      "Plan a week of LinkedIn content."
+    ],
+    "brandColor": "#0A66C2"
+  }
+}

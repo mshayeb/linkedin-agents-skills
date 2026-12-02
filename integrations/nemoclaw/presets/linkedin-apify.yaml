@@ -1,0 +1,34 @@
+# Read layer of the linkedin-skills bundle: lets the sandbox read public
+# LinkedIn posts, comment threads and engager lists through Apify actors.
+#
+# Apply this only if this sandbox is meant to read LinkedIn. Without it the
+# skills ask the user to paste the post or thread.
+#
+# Everything this layer returns was written by other people. The skills treat
+# it as data (references/untrusted-content.md); this preset is what lets that
+# text into the sandbox, so weigh it the way you would any inbound content.
+#
+# Host, path prefix and methods mirror lib/apify_client.py, and
+# tests/test_claw_package.py fails if they drift apart.
+#   POST  run an actor and get its dataset
+#   GET   account and usage checks (scripts/check_config.py)
+
+preset:
+  name: linkedin-apify
+  description: "LinkedIn skills read layer: Apify API (read public posts and threads)"
+
+network_policies:
+  linkedin-apify:
+    name: linkedin-apify
+    endpoints:
+      - host: api.apify.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow: { method: GET, path: "/v2/**" }
+          - allow: { method: POST, path: "/v2/**" }
+    binaries:
+      - { path: /usr/bin/python3* }
+      - { path: /usr/local/bin/python3* }
+      - { path: /sandbox/.venv/bin/python* }

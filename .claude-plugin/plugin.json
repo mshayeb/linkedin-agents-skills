@@ -1,0 +1,21 @@
+{
+  "name": "linkedin-skills",
+  "description": "17 Claude Code and Codex skills for LinkedIn marketing: post writing, comment drafting, reply handler (single + whole-thread sweep), hook extractor, humanizer (rewrite + audit + emoji + detector + rules sub-tools), profile optimizer, content planner, content repurposer, employee advocacy, thread monitor (author replies), engager analytics (likers + commenters ICP segmentation), interviewer (Story Bank of receipts, turning points and positions), claim checker (figures, dates and quotes traced to your notes), carousel builder, poll builder, first-hour launch run sheet, post retro (your own analytics against your own median). Installs in NemoClaw and ZeroClaw as one sandboxed skill.",
+  "version": "1.1.32",
+  "author": {
+    "name": "Mohammed Alshayeb"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/mshayeb/linkedin-agents-skills",
+  "keywords": [
+    "linkedin",
+    "marketing",
+    "social-media",
+    "content",
+    "claude-skills",
+    "codex-skills",
+    "viral",
+    "nemoclaw",
+    "zeroclaw"
+  ]
+}

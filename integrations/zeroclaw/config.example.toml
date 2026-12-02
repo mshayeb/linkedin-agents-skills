@@ -1,0 +1,54 @@
+# ZeroClaw config fragment for the linkedin-skills bundle.
+#
+# This is not a full config. Copy the parts you need into
+# ~/.zeroclaw/config.toml by hand. The DEFAULT config already runs the bundle
+# in draft-only mode after a workspace install, so you may need none of this.
+#
+# Key names are the ones the ZeroClaw v0.9.0 docs use (security/autonomy,
+# security/sandboxing, tools/skills). The fragment has not been loaded by a
+# running ZeroClaw; it reports unknown keys when it loads its config, so read
+# that message if it complains. Guide: integrations/zeroclaw/README.md
+
+# --- 1. Point your agent at the profile ------------------------------------
+# In the table your agent already has, add:
+#
+#   [agents.<alias>]
+#   risk_profile = "linkedin"
+#   skill_bundles = ["linkedin"]      # only for the shared-bundle install
+
+# --- 2. The profile ---------------------------------------------------------
+[risk_profiles.linkedin]
+# Each script run asks for your approval. Keep it.
+level = "supervised"
+
+# Reads and writes stay inside the agent's workspace, where the skill folder
+# and linkedin-memory/ live after a workspace install.
+workspace_only = true
+
+# Shared-bundle install only: the bundle folder is outside the workspace.
+# allowed_roots = ["/absolute/path/to/.zeroclaw/shared/skills/linkedin"]
+
+# Optional, for an agent that does nothing but LinkedIn work. A non-empty list
+# is strict: only these commands run. The bundle needs python3 and no other.
+# allowed_commands = ["python3"]
+
+# Variables the shell is allowed to see. Draft-only use needs none.
+# LINKEDIN_MEMORY_DIR only if `memory.py where` shows memory outside the workspace.
+shell_env_passthrough = []
+# shell_env_passthrough = ["LINKEDIN_MEMORY_DIR"]
+# With the network layers (only the keys for the layers you enabled):
+# shell_env_passthrough = ["LINKEDIN_MEMORY_DIR", "PUBLORA_API_KEY", "LINKEDIN_PLATFORM_ID", "APIFY_TOKEN", "PIXFARO_TOKEN"]
+
+# --- 3. Sandbox --------------------------------------------------------------
+# Leave these unset to inherit your global default. Under Seatbelt (macOS) and
+# Bubblewrap the shell has no outbound network, so the bundle stays draft-only,
+# which is a supported way to run it.
+#
+# Only for a dedicated agent that should publish, and only after reading
+# "Network and the sandbox" in the guide:
+# sandbox_backend = "landlock"       # Linux; leaves the network unchanged
+# sandbox_enabled = false            # removes OS isolation for this agent's shell
+
+# --- 4. Skills ---------------------------------------------------------------
+# Nothing to change. The bundle ships no shell scripts, so do NOT enable
+# skills.allow_scripts for it.
